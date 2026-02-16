@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calc</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .calc { border: 1px solid #ccc; padding: 20px; border-radius: 10px; box-shadow: 2px 2px 10px #eee; }
+        input { width: 100%; margin-bottom: 10px; padding: 10px; box-sizing: border-box; }
+        button { width: 23%; padding: 10px; margin: 1%; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="calc">
+        <input type="text" id="result" readonly>
+        <br>
+        <button onclick="append('1')">1</button><button onclick="append('2')">2</button><button onclick="append('3')">3</button><button onclick="append('+')">+</button><br>
+        <button onclick="append('4')">4</button><button onclick="append('5')">5</button><button onclick="append('6')">6</button><button onclick="append('-')">-</button><br>
+        <button onclick="clr()">C</button><button onclick="append('0')">0</button><button onclick="calculate()">=</button><button onclick="append('*')">*</button>
+    </div>
+
+    <script>
+        function append(val) { document.getElementById('result').value += val; }
+        function clr() { document.getElementById('result').value = ''; }
+        function calculate() {
+            try { document.getElementById('result').value = eval(document.getElementById('result').value); }
+            catch { document.getElementById('result').value = 'Error'; }
+        }
+    </script>
+</body>
+</html>
